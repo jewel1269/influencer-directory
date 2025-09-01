@@ -1,0 +1,44 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(viewer)
+  createdAt    DateTime @default(now())
+}
+
+model Influencer {
+  id             Int       @id @default(autoincrement())
+  name           String
+  platform       Platform
+  username       String
+  followers      Int
+  engagementRate Float
+  country        String
+  categories     String[]
+  email          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([platform, username])
+}
+
+enum Role {
+  admin
+  viewer
+}
+
+enum Platform {
+  instagram
+  tiktok
+  youtube
+  x
+}
